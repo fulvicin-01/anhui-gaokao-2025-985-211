@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>2025安徽高考 985/211 物理类分数线与位次查询</title>
+<style>
+  :root {
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --text: #182230;
+    --muted: #667085;
+    --border: #e4e7ec;
+    --primary: #2563eb;
+    --primary-bg: #eff6ff;
+    --badge-985-bg: #fef2f2;
+    --badge-985-fg: #dc2626;
+    --badge-211-bg: #eff6ff;
+    --badge-211-fg: #2563eb;
+    --badge-coop-bg: #fefce8;
+    --badge-coop-fg: #a16207;
+    --tag-chong-bg: #fff1f2;
+    --tag-chong-fg: #be123c;
+    --tag-wen-bg: #ecfdf5;
+    --tag-wen-fg: #047857;
+    --tag-bao-bg: #f0f9ff;
+    --tag-bao-fg: #0369a1;
+    --input-bg: #ffffff;
+    --shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #60a5fa;
+      --primary-bg: #1e3a5f;
+      --badge-985-bg: #451a1a;
+      --badge-985-fg: #fca5a5;
+      --badge-211-bg: #172554;
+      --badge-211-fg: #93c5fd;
+      --badge-coop-bg: #422006;
+      --badge-coop-fg: #fde047;
+      --tag-chong-bg: #4c0519;
+      --tag-chong-fg: #fda4af;
+      --tag-wen-bg: #064e3b;
+      --tag-wen-fg: #6ee7b7;
+      --tag-bao-bg: #0c4a6e;
+      --tag-bao-fg: #7dd3fc;
+      --input-bg: #0f172a;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .header {
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 60%, #0ea5e9 100%);
+    color: #fff;
+    padding: 18px 16px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+  }
+  .header h1 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .header .sub {
+    font-size: 12px;
+    opacity: 0.9;
+  }
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 12px;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 640px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    box-shadow: var(--shadow);
+  }
+  .stat-label { font-size: 12px; color: var(--muted); }
+  .stat-val { font-size: 18px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .controls {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  input[type="text"], input[type="number"], select {
+    background: var(--input-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13px;
+    outline: none;
+  }
+  input[type="text"]:focus, input[type="number"]:focus, select:focus {
+    border-color: var(--primary);
+  }
+  .search-input { flex: 1; min-width: 180px; }
+  .num-input { width: 96px; }
+  .rank-input { width: 130px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+  }
+  .chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .info-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 4px 2px 10px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    vertical-align: middle;
+  }
+  .b-985 { background: var(--badge-985-bg); color: var(--badge-985-fg); }
+  .b-211 { background: var(--badge-211-bg); color: var(--badge-211-fg); }
+  .b-coop { background: var(--badge-coop-bg); color: var(--badge-coop-fg); margin-left: 4px; }
+  .b-chong { background: var(--tag-chong-bg); color: var(--tag-chong-fg); margin-left: 4px; }
+  .b-wen { background: var(--tag-wen-bg); color: var(--tag-wen-fg); margin-left: 4px; }
+  .b-bao { background: var(--tag-bao-bg); color: var(--tag-bao-fg); margin-left: 4px; }
+
+  /* Desktop table */
+  .table-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  thead {
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  tr:last-child td { border-bottom: none; }
+  .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .score-cell { color: var(--primary); font-size: 15px; font-weight: 700; }
+
+  /* Mobile card list */
+  .card-list { display: none; flex-direction: column; gap: 8px; }
+  .item-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    box-shadow: var(--shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .item-left { min-width: 0; flex: 1; }
+  .item-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; word-break: break-all; }
+  .item-meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .item-right { text-align: right; flex-shrink: 0; }
+  .item-score { font-size: 19px; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .item-rank { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+  @media (max-width: 680px) {
+    .table-wrap { display: none; }
+    .card-list { display: flex; }
+  }
+  .note-box {
+    margin-top: 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .empty {
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--muted);
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>2025 安徽高考 985/211 物理类分数线 &amp; 位次</h1>
+    <div class="sub">普通本科批物理科目组合（含物理+化学及物理+不限）· 共 526 个专业组</div>
+  </div>
+
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">当前匹配专业组</div>
+        <div class="stat-val" id="st-count">526</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">覆盖高校/校区</div>
+        <div class="stat-val" id="st-schools">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">最高分 / 最低分</div>
+        <div class="stat-val" id="st-score">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">位次区间</div>
+        <div class="stat-val" id="st-rank">-</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="row">
+        <input id="q" type="text" class="search-input" placeholder="搜索高校名称或专业组（如：中科大、合工大、北京、医学）" />
+        <select id="sort">
+          <option value="score_desc">按分数从高到低</option>
+          <option value="score_asc">按分数从低到高</option>
+          <option value="rank_asc">按位次从前到后</option>
+          <option value="name_asc">按高校名称排序</option>
+        </select>
+      </div>
+      <div class="row">
+        <div class="chips" id="tier-chips">
+          <button class="chip active" data-tier="all">全部 (526)</button>
+          <button class="chip" data-tier="985">985 高校 (168)</button>
+          <button class="chip" data-tier="211">211 非985 (358)</button>
+        </div>
+        <button class="chip" id="hide-coop">隐藏中外合作</button>
+      </div>
+      <div class="row">
+        <input id="min-sc" type="number" class="num-input" placeholder="最低分" min="400" max="750" />
+        <span style="color:var(--muted)">～</span>
+        <input id="max-sc" type="number" class="num-input" placeholder="最高分" min="400" max="750" />
+        <input id="my-rank" type="number" class="rank-input" placeholder="输入我的位次(冲稳保)" min="1" max="320000" />
+        <button class="btn" id="btn-reset">重置</button>
+        <button class="btn btn-primary" id="btn-export">导出CSV</button>
+      </div>
+    </div>
+
+    <div class="info-bar">
+      <span id="info-text">数据来源：2025年安徽普通本科批物理科目组合投档线 &amp; 官方一分一段表</span>
+      <span id="rank-legend" style="display:none">
+        <span class="badge b-chong">冲</span>
+        <span class="badge b-wen">稳</span>
+        <span class="badge b-bao">保</span>
+      </span>
+    </div>
+
+    <div class="table-wrap" id="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>层次</th>
+            <th>高校名称</th>
+            <th>专业组</th>
+            <th>2025最低分</th>
+            <th>2025位次</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="card-list" id="card-list"></div>
+    <div class="empty" id="empty" style="display:none">未找到匹配的院校专业组，请调整筛选条件。</div>
+
+    <div class="note-box">
+      <strong>数据口径说明：</strong><br />
+      1. 收录 2025 年安徽省普通本科批物理科目组合全部 985（168 组）及非 985 的 211 高校（358 组），涵盖所有“物理+化学”及“物理+不限”专业组（物理+化学考生均可报考）。国防科技大学（提前批）、中央音乐学院（艺术批）不在普通本科批投档表中。<br />
+      2. 所有 985 高校及 631 分以上与部分 211 专业组为精确投档最低位次；标注“≈”的位次系依据 2025 年安徽高考物理类官方一分一段表对应分数的累计位次换算。<br />
+      3. 输入个人位次后，系统将自动标注参考志愿梯度（冲：高校位次高于个人位次 0%～15%；稳：低于个人位次 0%～25%；保：低于个人位次 25% 以上），仅供参考。
+    </div>
+  </div>
+
+<script>
+const DATA = [{"t":"985","s":"清华大学","g":"004组","sc":688,"r":85,"ex":true,"c":false},{"t":"985","s":"上海交通大学","g":"003组","sc":687,"r":94,"ex":true,"c":false},{"t":"985","s":"北京大学","g":"005组","sc":687,"r":106,"ex":true,"c":false},{"t":"985","s":"北京大学医学部","g":"002组","sc":680,"r":285,"ex":true,"c":false},{"t":"985","s":"复旦大学上海医学院","g":"004组","sc":680,"r":312,"ex":true,"c":false},{"t":"985","s":"复旦大学","g":"004组","sc":679,"r":330,"ex":true,"c":false},{"t":"985","s":"浙江大学","g":"004组","sc":678,"r":352,"ex":true,"c":false},{"t":"985","s":"上海交通大学医学院","g":"002组","sc":678,"r":360,"ex":true,"c":false},{"t":"985","s":"上海交通大学","g":"004组","sc":678,"r":376,"ex":true,"c":false},{"t":"985","s":"哈尔滨工业大学","g":"004组","sc":676,"r":487,"ex":true,"c":false},{"t":"985","s":"中国科学技术大学","g":"004组","sc":675,"r":500,"ex":true,"c":false},{"t":"985","s":"北京大学医学部","g":"003组","sc":674,"r":599,"ex":true,"c":false},{"t":"985","s":"中国科学技术大学","g":"003组","sc":673,"r":634,"ex":true,"c":false},{"t":"985","s":"中国科学技术大学","g":"005组","sc":673,"r":686,"ex":true,"c":false},{"t":"985","s":"南京大学","g":"003组","sc":672,"r":749,"ex":true,"c":false},{"t":"985","s":"哈尔滨工业大学","g":"005组","sc":671,"r":752,"ex":true,"c":false},{"t":"985","s":"北京理工大学","g":"004组","sc":671,"r":806,"ex":true,"c":false},{"t":"985","s":"中国人民大学","g":"005组","sc":671,"r":810,"ex":true,"c":false},{"t":"985","s":"上海交通大学","g":"005组(中外合作)","sc":670,"r":921,"ex":true,"c":true},{"t":"985","s":"哈尔滨工业大学(深圳)","g":"002组","sc":668,"r":1128,"ex":true,"c":false},{"t":"985","s":"中国人民大学(苏州校区)","g":"002组","sc":668,"r":1131,"ex":true,"c":false},{"t":"985","s":"四川大学","g":"006组","sc":667,"r":1174,"ex":true,"c":false},{"t":"985","s":"北京理工大学","g":"005组","sc":667,"r":1179,"ex":true,"c":false},{"t":"985","s":"中南大学","g":"007组","sc":667,"r":1185,"ex":true,"c":false},{"t":"985","s":"北京航空航天大学","g":"003组","sc":667,"r":1216,"ex":true,"c":false},{"t":"985","s":"浙江大学医学院","g":"002组","sc":664,"r":1489,"ex":true,"c":false},{"t":"985","s":"西安交通大学","g":"007组","sc":664,"r":1546,"ex":true,"c":false},{"t":"985","s":"东南大学","g":"004组","sc":663,"r":1605,"ex":true,"c":false},{"t":"985","s":"四川大学","g":"007组","sc":663,"r":1613,"ex":true,"c":false},{"t":"985","s":"武汉大学","g":"006组","sc":662,"r":1701,"ex":true,"c":false},{"t":"985","s":"华中科技大学","g":"004组","sc":662,"r":1713,"ex":true,"c":false},{"t":"985","s":"同济大学","g":"003组","sc":662,"r":1837,"ex":true,"c":false},{"t":"985","s":"上海交通大学医学院","g":"003组","sc":661,"r":1924,"ex":true,"c":false},{"t":"985","s":"浙江大学","g":"006组(中外合作)","sc":661,"r":1970,"ex":true,"c":true},{"t":"985","s":"电子科技大学","g":"003组","sc":661,"r":1984,"ex":true,"c":false},{"t":"985","s":"武汉大学","g":"009组","sc":660,"r":2074,"ex":true,"c":false},{"t":"985","s":"华中科技大学","g":"003组","sc":660,"r":2098,"ex":true,"c":false},{"t":"985","s":"复旦大学上海医学院","g":"005组","sc":658,"r":2322,"ex":true,"c":false},{"t":"985","s":"武汉大学","g":"007组","sc":658,"r":2469,"ex":true,"c":false},{"t":"985","s":"南开大学","g":"004组","sc":657,"r":2562,"ex":true,"c":false},{"t":"985","s":"西北工业大学","g":"003组","sc":656,"r":2754,"ex":true,"c":false},{"t":"985","s":"同济大学","g":"005组(中外合作)","sc":656,"r":2757,"ex":true,"c":true},{"t":"985","s":"浙江大学","g":"005组(农学)","sc":655,"r":2931,"ex":true,"c":false},{"t":"985","s":"哈尔滨工业大学(威海)","g":"003组","sc":655,"r":2943,"ex":true,"c":false},{"t":"985","s":"武汉大学","g":"005组","sc":654,"r":3070,"ex":true,"c":false},{"t":"985","s":"电子科技大学(沙河校区)","g":"001组","sc":654,"r":3105,"ex":true,"c":false},{"t":"985","s":"同济大学","g":"004组","sc":654,"r":3118,"ex":true,"c":false},{"t":"985","s":"华南理工大学","g":"006组","sc":654,"r":3156,"ex":true,"c":false},{"t":"985","s":"武汉大学","g":"008组","sc":654,"r":3257,"ex":true,"c":false},{"t":"985","s":"重庆大学","g":"006组","sc":653,"r":3282,"ex":true,"c":false},{"t":"985","s":"四川大学","g":"005组","sc":653,"r":3358,"ex":true,"c":false},{"t":"985","s":"哈尔滨工业大学(深圳)","g":"003组(中外合作)","sc":653,"r":3452,"ex":true,"c":true},{"t":"985","s":"大连理工大学","g":"003组","sc":652,"r":3603,"ex":true,"c":false},{"t":"985","s":"哈尔滨工业大学(威海)","g":"004组","sc":651,"r":3674,"ex":true,"c":false},{"t":"985","s":"中山大学","g":"005组","sc":651,"r":3755,"ex":true,"c":false},{"t":"985","s":"南开大学","g":"003组","sc":651,"r":3771,"ex":true,"c":false},{"t":"985","s":"中山大学","g":"004组","sc":651,"r":3781,"ex":true,"c":false},{"t":"985","s":"北京航空航天大学","g":"004组(中外合作)","sc":651,"r":3786,"ex":true,"c":true},{"t":"985","s":"北京师范大学","g":"005组","sc":651,"r":3838,"ex":true,"c":false},{"t":"985","s":"西安交通大学","g":"009组","sc":651,"r":3886,"ex":true,"c":false},{"t":"985","s":"吉林大学","g":"006组","sc":651,"r":3890,"ex":true,"c":false},{"t":"985","s":"电子科技大学","g":"004组","sc":651,"r":3901,"ex":true,"c":false},{"t":"985","s":"浙江大学医学院","g":"003组(中外合作)","sc":650,"r":3985,"ex":true,"c":true},{"t":"985","s":"华东师范大学","g":"006组","sc":650,"r":4000,"ex":true,"c":false},{"t":"985","s":"武汉大学(医护类)","g":"002组","sc":649,"r":4287,"ex":true,"c":false},{"t":"985","s":"南京大学","g":"004组(中外合作)","sc":649,"r":4329,"ex":true,"c":true},{"t":"985","s":"山东大学","g":"005组","sc":649,"r":4348,"ex":true,"c":false},{"t":"985","s":"西安交通大学","g":"006组","sc":649,"r":4351,"ex":true,"c":false},{"t":"985","s":"天津大学","g":"003组","sc":649,"r":4371,"ex":true,"c":false},{"t":"985","s":"华南理工大学","g":"008组","sc":647,"r":4797,"ex":true,"c":false},{"t":"985","s":"厦门大学","g":"007组","sc":647,"r":4814,"ex":true,"c":false},{"t":"985","s":"湖南大学","g":"005组","sc":647,"r":4889,"ex":true,"c":false},{"t":"985","s":"北京理工大学","g":"006组(中外合作)","sc":647,"r":4901,"ex":true,"c":true},{"t":"985","s":"山东大学","g":"007组","sc":645,"r":5210,"ex":true,"c":false},{"t":"985","s":"华东师范大学","g":"005组","sc":645,"r":5213,"ex":true,"c":false},{"t":"985","s":"华南理工大学","g":"005组","sc":645,"r":5220,"ex":true,"c":false},{"t":"985","s":"吉林大学","g":"008组","sc":645,"r":5231,"ex":true,"c":false},{"t":"985","s":"东南大学(单列专业)","g":"001组","sc":645,"r":5241,"ex":true,"c":false},{"t":"985","s":"北京师范大学(珠海校区)","g":"005组","sc":645,"r":5336,"ex":true,"c":false},{"t":"985","s":"中国海洋大学","g":"007组","sc":644,"r":5487,"ex":true,"c":false},{"t":"985","s":"中山大学","g":"003组","sc":644,"r":5542,"ex":true,"c":false},{"t":"985","s":"电子科技大学(沙河校区)","g":"003组(中外合作)","sc":644,"r":5570,"ex":true,"c":true},{"t":"985","s":"厦门大学","g":"006组","sc":643,"r":5801,"ex":true,"c":false},{"t":"985","s":"北京师范大学(珠海校区)","g":"004组","sc":643,"r":5808,"ex":true,"c":false},{"t":"985","s":"西安交通大学","g":"008组","sc":643,"r":5846,"ex":true,"c":false},{"t":"985","s":"西北工业大学","g":"051组(中外合作)","sc":643,"r":5855,"ex":true,"c":true},{"t":"985","s":"华南理工大学","g":"007组","sc":643,"r":5900,"ex":true,"c":false},{"t":"985","s":"厦门大学","g":"005组","sc":643,"r":5980,"ex":true,"c":false},{"t":"985","s":"北京师范大学","g":"003组","sc":643,"r":6069,"ex":true,"c":false},{"t":"985","s":"中国海洋大学","g":"006组","sc":642,"r":6088,"ex":true,"c":false},{"t":"985","s":"哈尔滨工业大学","g":"053组(中外合作)","sc":642,"r":6131,"ex":true,"c":true},{"t":"985","s":"哈尔滨工业大学","g":"003组(中外合作)","sc":642,"r":6157,"ex":true,"c":true},{"t":"985","s":"重庆大学","g":"007组","sc":642,"r":6206,"ex":true,"c":false},{"t":"985","s":"中南大学","g":"006组","sc":642,"r":6298,"ex":true,"c":false},{"t":"985","s":"中国人民大学(苏州校区)","g":"001组(中外合作)","sc":641,"r":6627,"ex":true,"c":true},{"t":"985","s":"中国农业大学","g":"006组","sc":641,"r":6647,"ex":true,"c":false},{"t":"985","s":"大连理工大学","g":"052组(中外合作)","sc":641,"r":6648,"ex":true,"c":true},{"t":"985","s":"吉林大学","g":"009组","sc":640,"r":6878,"ex":true,"c":false},{"t":"985","s":"山东大学","g":"003组","sc":639,"r":7322,"ex":true,"c":false},{"t":"985","s":"哈尔滨工业大学","g":"052组(中外合作)","sc":639,"r":7332,"ex":true,"c":true},{"t":"985","s":"武汉大学(医护类)","g":"001组","sc":639,"r":7364,"ex":true,"c":false},{"t":"985","s":"中南大学","g":"004组","sc":638,"r":7466,"ex":true,"c":false},{"t":"985","s":"西北工业大学","g":"004组(中外合作)","sc":638,"r":7601,"ex":true,"c":true},{"t":"985","s":"山东大学(威海)","g":"004组","sc":638,"r":7715,"ex":true,"c":false},{"t":"985","s":"山东大学","g":"004组","sc":637,"r":7764,"ex":true,"c":false},{"t":"985","s":"中国农业大学","g":"005组","sc":637,"r":7774,"ex":true,"c":false},{"t":"985","s":"山东大学","g":"006组","sc":637,"r":8078,"ex":true,"c":false},{"t":"985","s":"四川大学","g":"004组","sc":636,"r":8121,"ex":true,"c":false},{"t":"985","s":"重庆大学","g":"008组(中外合作)","sc":636,"r":8314,"ex":true,"c":true},{"t":"985","s":"大连理工大学","g":"004组(中外合作)","sc":636,"r":8351,"ex":true,"c":true},{"t":"985","s":"湖南大学","g":"004组","sc":636,"r":8368,"ex":true,"c":false},{"t":"985","s":"电子科技大学(沙河校区)","g":"002组","sc":636,"r":8376,"ex":true,"c":false},{"t":"985","s":"四川大学","g":"003组","sc":635,"r":8563,"ex":true,"c":false},{"t":"985","s":"华中科技大学","g":"007组","sc":635,"r":8572,"ex":true,"c":false},{"t":"985","s":"电子科技大学(沙河校区)","g":"051组(中外合作)","sc":635,"r":8607,"ex":true,"c":true},{"t":"985","s":"东北大学","g":"005组","sc":634,"r":8907,"ex":true,"c":false},{"t":"985","s":"华中科技大学","g":"006组","sc":634,"r":8951,"ex":true,"c":false},{"t":"985","s":"哈尔滨工业大学","g":"006组(中外合作)","sc":633,"r":9241,"ex":true,"c":true},{"t":"985","s":"东北大学秦皇岛分校","g":"002组","sc":632,"r":9614,"ex":true,"c":false},{"t":"985","s":"大连理工大学","g":"051组(中外合作)","sc":632,"r":9848,"ex":true,"c":true},{"t":"985","s":"山东大学(威海)","g":"003组","sc":632,"r":9960,"ex":true,"c":false},{"t":"985","s":"北京理工大学","g":"003组(中外合作)","sc":631,"r":10188,"ex":true,"c":true},{"t":"985","s":"中国海洋大学","g":"008组","sc":631,"r":10333,"ex":true,"c":false},{"t":"985","s":"哈尔滨工业大学","g":"051组(中外合作)","sc":630,"r":10721,"ex":true,"c":true},{"t":"985","s":"吉林大学","g":"005组","sc":628,"r":11212,"ex":true,"c":false},{"t":"985","s":"吉林大学","g":"010组(中外合作)","sc":628,"r":11512,"ex":true,"c":true},{"t":"985","s":"大连理工大学(盘锦校区)","g":"002组","sc":627,"r":11679,"ex":true,"c":false},{"t":"985","s":"华中科技大学","g":"008组(中外合作)","sc":627,"r":11967,"ex":true,"c":true},{"t":"985","s":"中国海洋大学","g":"052组(中外合作)","sc":627,"r":11970,"ex":true,"c":true},{"t":"985","s":"大连理工大学(盘锦校区)","g":"001组","sc":625,"r":12731,"ex":true,"c":false},{"t":"985","s":"中央民族大学","g":"003组","sc":625,"r":12759,"ex":true,"c":false},{"t":"985","s":"中国海洋大学","g":"004组","sc":625,"r":12818,"ex":true,"c":false},{"t":"985","s":"东北大学","g":"004组","sc":624,"r":13022,"ex":true,"c":false},{"t":"985","s":"吉林大学","g":"007组","sc":624,"r":13067,"ex":true,"c":false},{"t":"985","s":"中国海洋大学","g":"009组(中外合作)","sc":624,"r":13149,"ex":true,"c":true},{"t":"985","s":"兰州大学","g":"006组","sc":623,"r":13429,"ex":true,"c":false},{"t":"985","s":"中国海洋大学","g":"005组","sc":622,"r":13975,"ex":true,"c":false},{"t":"985","s":"西北农林科技大学","g":"012组","sc":621,"r":14353,"ex":true,"c":false},{"t":"985","s":"武汉大学","g":"010组(中外合作)","sc":621,"r":14470,"ex":true,"c":true},{"t":"985","s":"厦门大学(马来西亚分校)","g":"001组","sc":619,"r":15458,"ex":true,"c":false},{"t":"985","s":"西北农林科技大学","g":"010组","sc":619,"r":15506,"ex":true,"c":false},{"t":"985","s":"兰州大学","g":"007组","sc":619,"r":15652,"ex":true,"c":false},{"t":"985","s":"中央民族大学","g":"002组","sc":619,"r":15739,"ex":true,"c":false},{"t":"985","s":"中国海洋大学","g":"051组(中外合作)","sc":619,"r":15796,"ex":true,"c":true},{"t":"985","s":"厦门大学(马来西亚分校)","g":"002组","sc":616,"r":16890,"ex":true,"c":false},{"t":"985","s":"中国海洋大学","g":"053组(中外合作)","sc":616,"r":16894,"ex":true,"c":true},{"t":"985","s":"东北大学秦皇岛分校","g":"003组(中外合作)","sc":616,"r":17343,"ex":true,"c":true},{"t":"985","s":"中央民族大学","g":"004组(中外合作)","sc":615,"r":17472,"ex":true,"c":true},{"t":"985","s":"东北大学","g":"006组(中外合作)","sc":615,"r":17749,"ex":true,"c":true},{"t":"985","s":"中国海洋大学","g":"054组(中外合作)","sc":614,"r":17985,"ex":true,"c":true},{"t":"985","s":"东北大学秦皇岛分校","g":"001组","sc":612,"r":19111,"ex":true,"c":false},{"t":"985","s":"中国农业大学","g":"007组","sc":612,"r":19259,"ex":true,"c":false},{"t":"985","s":"兰州大学","g":"005组","sc":612,"r":19514,"ex":true,"c":false},{"t":"985","s":"武汉大学(医护类)","g":"003组","sc":612,"r":19598,"ex":true,"c":false},{"t":"985","s":"西北农林科技大学","g":"005组","sc":611,"r":19976,"ex":true,"c":false},{"t":"985","s":"华中科技大学","g":"005组","sc":611,"r":20100,"ex":true,"c":false},{"t":"985","s":"中国农业大学","g":"004组(中外合作)","sc":609,"r":20958,"ex":true,"c":true},{"t":"985","s":"西北农林科技大学","g":"008组","sc":609,"r":21190,"ex":true,"c":false},{"t":"985","s":"西北农林科技大学","g":"004组","sc":609,"r":21272,"ex":true,"c":false},{"t":"985","s":"西北农林科技大学","g":"007组","sc":608,"r":21756,"ex":true,"c":false},{"t":"985","s":"西北农林科技大学","g":"011组","sc":607,"r":22137,"ex":true,"c":false},{"t":"985","s":"西北农林科技大学","g":"006组","sc":607,"r":22374,"ex":true,"c":false},{"t":"985","s":"中南大学","g":"005组(中外合作)","sc":606,"r":23090,"ex":true,"c":true},{"t":"985","s":"山东大学","g":"008组","sc":606,"r":23210,"ex":true,"c":false},{"t":"985","s":"西北农林科技大学","g":"052组(中外合作)","sc":597,"r":28844,"ex":true,"c":true},{"t":"985","s":"西北农林科技大学","g":"009组(中外合作)","sc":595,"r":30234,"ex":true,"c":true},{"t":"985","s":"西北农林科技大学","g":"051组(中外合作)","sc":593,"r":31646,"ex":true,"c":true},{"t":"985","s":"大连理工大学(盘锦校区)","g":"003组(中外合作)","sc":586,"r":36630,"ex":true,"c":true},{"t":"211","s":"北京邮电大学","g":"004组","sc":661,"r":1976,"ex":true,"c":false},{"t":"211","s":"天津医科大学","g":"005组","sc":654,"r":3190,"ex":true,"c":false},{"t":"211","s":"北京交通大学","g":"004组","sc":650,"r":3988,"ex":true,"c":false},{"t":"211","s":"北京邮电大学","g":"005组","sc":650,"r":3948,"ex":true,"c":false},{"t":"211","s":"北京交通大学","g":"005组","sc":647,"r":4635,"ex":true,"c":false},{"t":"211","s":"江南大学","g":"065组","sc":644,"r":5677,"ex":true,"c":false},{"t":"211","s":"西安电子科技大学","g":"005组","sc":644,"r":5715,"ex":true,"c":false},{"t":"211","s":"中国药科大学","g":"004组","sc":644,"r":5658,"ex":true,"c":false},{"t":"211","s":"武汉理工大学","g":"007组","sc":643,"r":5809,"ex":true,"c":false},{"t":"211","s":"哈尔滨工程大学","g":"012组","sc":642,"r":6164,"ex":true,"c":false},{"t":"211","s":"合肥工业大学","g":"006组","sc":642,"r":6118,"ex":true,"c":false},{"t":"211","s":"南京航空航天大学","g":"004组","sc":642,"r":6166,"ex":true,"c":false},{"t":"211","s":"苏州大学","g":"007组","sc":642,"r":6122,"ex":true,"c":false},{"t":"211","s":"武汉理工大学","g":"008组","sc":642,"r":6358,"ex":true,"c":false},{"t":"211","s":"哈尔滨工程大学","g":"004组","sc":641,"r":6413,"ex":true,"c":false},{"t":"211","s":"哈尔滨工程大学","g":"006组","sc":641,"r":6613,"ex":true,"c":false},{"t":"211","s":"天津医科大学","g":"007组","sc":641,"r":6655,"ex":true,"c":false},{"t":"211","s":"哈尔滨工程大学","g":"005组","sc":640,"r":6859,"ex":true,"c":false},{"t":"211","s":"哈尔滨工程大学","g":"009组","sc":640,"r":6790,"ex":true,"c":false},{"t":"211","s":"哈尔滨工程大学","g":"010组","sc":640,"r":6809,"ex":true,"c":false},{"t":"211","s":"上海财经大学","g":"006组","sc":640,"r":6806,"ex":true,"c":false},{"t":"211","s":"哈尔滨工程大学","g":"007组","sc":639,"r":7169,"ex":true,"c":false},{"t":"211","s":"哈尔滨工程大学","g":"008组","sc":639,"r":7094,"ex":true,"c":false},{"t":"211","s":"哈尔滨工程大学","g":"013组","sc":639,"r":7321,"ex":true,"c":false},{"t":"211","s":"合肥工业大学","g":"007组","sc":639,"r":7294,"ex":true,"c":false},{"t":"211","s":"武汉理工大学","g":"006组","sc":639,"r":7279,"ex":true,"c":false},{"t":"211","s":"武汉理工大学","g":"009组","sc":639,"r":7281,"ex":true,"c":false},{"t":"211","s":"北京交通大学","g":"006组","sc":638,"r":7591,"ex":true,"c":false},{"t":"211","s":"河海大学","g":"004组","sc":638,"r":7556,"ex":true,"c":false},{"t":"211","s":"南京理工大学","g":"005组","sc":638,"r":7565,"ex":true,"c":false},{"t":"211","s":"北京科技大学","g":"004组","sc":637,"r":7896,"ex":true,"c":false},{"t":"211","s":"哈尔滨工程大学","g":"011组","sc":637,"r":8016,"ex":true,"c":false},{"t":"211","s":"苏州大学","g":"006组","sc":637,"r":7867,"ex":true,"c":false},{"t":"211","s":"对外经济贸易大学","g":"004组","sc":636,"r":8193,"ex":true,"c":false},{"t":"211","s":"上海财经大学","g":"005组","sc":636,"r":8254,"ex":true,"c":false},{"t":"211","s":"北京科技大学","g":"003组","sc":635,"r":8554,"ex":true,"c":false},{"t":"211","s":"北京科技大学","g":"005组","sc":635,"r":8601,"ex":true,"c":false},{"t":"211","s":"北京邮电大学","g":"006组(中外合作)","sc":635,"r":8562,"ex":true,"c":true},{"t":"211","s":"江南大学","g":"009组","sc":635,"r":8586,"ex":true,"c":false},{"t":"211","s":"哈尔滨工程大学","g":"003组","sc":633,"r":9175,"ex":true,"c":false},{"t":"211","s":"江南大学","g":"068组","sc":633,"r":9443,"ex":true,"c":false},{"t":"211","s":"中央财经大学","g":"003组","sc":633,"r":9327,"ex":true,"c":false},{"t":"211","s":"东北师范大学","g":"009组","sc":632,"r":9906,"ex":true,"c":false},{"t":"211","s":"江南大学","g":"060组","sc":632,"r":9705,"ex":true,"c":false},{"t":"211","s":"天津医科大学","g":"006组","sc":632,"r":9657,"ex":true,"c":false},{"t":"211","s":"西安电子科技大学","g":"003组","sc":632,"r":9635,"ex":true,"c":false},{"t":"211","s":"安徽大学","g":"007组","sc":632,"r":9812,"ex":true,"c":false},{"t":"211","s":"北京化工大学","g":"003组","sc":631,"r":10374,"ex":false,"c":false},{"t":"211","s":"华东理工大学","g":"004组","sc":631,"r":10374,"ex":false,"c":false},{"t":"211","s":"江南大学","g":"061组","sc":631,"r":10374,"ex":false,"c":false},{"t":"211","s":"苏州大学","g":"005组","sc":631,"r":9977,"ex":true,"c":false},{"t":"211","s":"对外经济贸易大学","g":"003组","sc":630,"r":10758,"ex":false,"c":false},{"t":"211","s":"江南大学","g":"054组","sc":630,"r":10758,"ex":false,"c":false},{"t":"211","s":"江南大学","g":"064组","sc":630,"r":10758,"ex":false,"c":false},{"t":"211","s":"江南大学","g":"071组","sc":630,"r":10758,"ex":false,"c":false},{"t":"211","s":"安徽大学","g":"008组","sc":630,"r":10758,"ex":false,"c":false},{"t":"211","s":"江南大学","g":"070组","sc":629,"r":11188,"ex":false,"c":false},{"t":"211","s":"上海外国语大学","g":"006组","sc":629,"r":11188,"ex":false,"c":false},{"t":"211","s":"天津医科大学","g":"008组","sc":629,"r":11188,"ex":false,"c":false},{"t":"211","s":"中国传媒大学","g":"008组","sc":629,"r":11188,"ex":false,"c":false},{"t":"211","s":"中国矿业大学","g":"007组","sc":629,"r":11188,"ex":false,"c":false},{"t":"211","s":"华北电力大学","g":"005组","sc":628,"r":11594,"ex":false,"c":false},{"t":"211","s":"江南大学","g":"055组","sc":628,"r":11594,"ex":false,"c":false},{"t":"211","s":"南京航空航天大学","g":"005组(中外合作)","sc":628,"r":11594,"ex":false,"c":true},{"t":"211","s":"西安电子科技大学","g":"006组(中外合作)","sc":628,"r":11594,"ex":false,"c":true},{"t":"211","s":"北京化工大学","g":"005组","sc":627,"r":12024,"ex":false,"c":false},{"t":"211","s":"江南大学","g":"052组","sc":627,"r":12024,"ex":false,"c":false},{"t":"211","s":"江南大学","g":"069组","sc":627,"r":12024,"ex":false,"c":false},{"t":"211","s":"西南大学","g":"013组","sc":627,"r":12024,"ex":false,"c":false},{"t":"211","s":"北京交通大学","g":"052组(中外合作)","sc":626,"r":12502,"ex":false,"c":true},{"t":"211","s":"江南大学","g":"056组","sc":626,"r":12502,"ex":false,"c":false},{"t":"211","s":"江南大学","g":"066组","sc":626,"r":12502,"ex":false,"c":false},{"t":"211","s":"南昌大学","g":"006组","sc":626,"r":12502,"ex":false,"c":false},{"t":"211","s":"上海大学","g":"004组","sc":626,"r":12502,"ex":false,"c":false},{"t":"211","s":"中国地质大学(武汉)","g":"004组","sc":626,"r":12502,"ex":false,"c":false},{"t":"211","s":"中国政法大学","g":"003组","sc":626,"r":12502,"ex":false,"c":false},{"t":"211","s":"华东理工大学","g":"005组","sc":625,"r":12922,"ex":false,"c":false},{"t":"211","s":"华中师范大学","g":"010组","sc":625,"r":12922,"ex":false,"c":false},{"t":"211","s":"江南大学","g":"063组","sc":625,"r":12922,"ex":false,"c":false},{"t":"211","s":"武汉理工大学","g":"010组","sc":625,"r":12922,"ex":false,"c":false},{"t":"211","s":"北京邮电大学","g":"051组(中外合作)","sc":624,"r":13112,"ex":true,"c":true},{"t":"211","s":"华北电力大学(保定)","g":"005组","sc":624,"r":13374,"ex":false,"c":false},{"t":"211","s":"暨南大学","g":"006组","sc":624,"r":13374,"ex":false,"c":false},{"t":"211","s":"武汉理工大学","g":"011组(中外合作)","sc":624,"r":13374,"ex":false,"c":true},{"t":"211","s":"中南财经政法大学","g":"006组","sc":624,"r":13374,"ex":false,"c":false},{"t":"211","s":"北京交通大学","g":"007组(中外合作)","sc":623,"r":13859,"ex":false,"c":true},{"t":"211","s":"北京交通大学","g":"051组(中外合作)","sc":623,"r":13859,"ex":false,"c":true},{"t":"211","s":"华中师范大学","g":"056组","sc":623,"r":13859,"ex":false,"c":false},{"t":"211","s":"西南财经大学","g":"006组","sc":623,"r":13859,"ex":false,"c":false},{"t":"211","s":"北京化工大学","g":"004组","sc":622,"r":14341,"ex":false,"c":false},{"t":"211","s":"中国人民解放军空军军医大学","g":"001组","sc":622,"r":14341,"ex":false,"c":false},{"t":"211","s":"西北大学","g":"003组","sc":622,"r":14341,"ex":false,"c":false},{"t":"211","s":"北京林业大学","g":"010组","sc":621,"r":14826,"ex":false,"c":false},{"t":"211","s":"东华大学","g":"004组","sc":621,"r":14826,"ex":false,"c":false},{"t":"211","s":"福州大学","g":"004组","sc":621,"r":14826,"ex":false,"c":false},{"t":"211","s":"中国传媒大学","g":"007组","sc":621,"r":14826,"ex":false,"c":false},{"t":"211","s":"中央财经大学","g":"004组(中外合作)","sc":621,"r":14826,"ex":false,"c":true},{"t":"211","s":"哈尔滨工程大学","g":"014组(中外合作)","sc":620,"r":15329,"ex":false,"c":true},{"t":"211","s":"河海大学","g":"005组","sc":620,"r":15329,"ex":false,"c":false},{"t":"211","s":"江南大学","g":"058组","sc":620,"r":15329,"ex":false,"c":false},{"t":"211","s":"江南大学","g":"059组","sc":620,"r":15329,"ex":false,"c":false},{"t":"211","s":"南京师范大学","g":"007组","sc":620,"r":15329,"ex":false,"c":false},{"t":"211","s":"西南大学","g":"015组","sc":620,"r":15329,"ex":false,"c":false},{"t":"211","s":"西南交通大学","g":"003组","sc":620,"r":15329,"ex":false,"c":false},{"t":"211","s":"北京工业大学","g":"004组(中外合作)","sc":619,"r":15844,"ex":false,"c":true},{"t":"211","s":"上海大学","g":"002组","sc":619,"r":15844,"ex":false,"c":false},{"t":"211","s":"上海外国语大学","g":"005组","sc":619,"r":15844,"ex":false,"c":false},{"t":"211","s":"中国传媒大学","g":"005组","sc":619,"r":15844,"ex":false,"c":false},{"t":"211","s":"北京工业大学","g":"003组","sc":618,"r":16363,"ex":false,"c":false},{"t":"211","s":"南昌大学","g":"002组","sc":618,"r":16363,"ex":false,"c":false},{"t":"211","s":"苏州大学","g":"008组(中外合作)","sc":618,"r":16363,"ex":false,"c":true},{"t":"211","s":"西南大学","g":"011组","sc":618,"r":16363,"ex":false,"c":false},{"t":"211","s":"北京外国语大学","g":"006组","sc":617,"r":16857,"ex":false,"c":false},{"t":"211","s":"合肥工业大学","g":"004组","sc":617,"r":16857,"ex":false,"c":false},{"t":"211","s":"江南大学","g":"057组","sc":617,"r":16857,"ex":false,"c":false},{"t":"211","s":"西安电子科技大学","g":"004组(中外合作)","sc":617,"r":16857,"ex":false,"c":true},{"t":"211","s":"东华大学","g":"005组","sc":616,"r":17381,"ex":false,"c":false},{"t":"211","s":"合肥工业大学","g":"008组","sc":616,"r":17381,"ex":false,"c":false},{"t":"211","s":"暨南大学","g":"007组","sc":616,"r":17381,"ex":false,"c":false},{"t":"211","s":"江南大学","g":"053组","sc":616,"r":17381,"ex":false,"c":false},{"t":"211","s":"中国地质大学(武汉)","g":"052组(中外合作)","sc":615,"r":17949,"ex":false,"c":true},{"t":"211","s":"河海大学","g":"003组","sc":614,"r":18507,"ex":false,"c":false},{"t":"211","s":"江南大学","g":"067组","sc":614,"r":18507,"ex":false,"c":false},{"t":"211","s":"安徽大学","g":"005组","sc":614,"r":18507,"ex":false,"c":false},{"t":"211","s":"北京中医药大学","g":"004组","sc":613,"r":19065,"ex":false,"c":false},{"t":"211","s":"暨南大学","g":"008组","sc":613,"r":19065,"ex":false,"c":false},{"t":"211","s":"江南大学","g":"005组","sc":613,"r":19065,"ex":false,"c":false},{"t":"211","s":"西南大学","g":"009组","sc":613,"r":19065,"ex":false,"c":false},{"t":"211","s":"中国地质大学(武汉)","g":"053组(中外合作)","sc":613,"r":19065,"ex":false,"c":true},{"t":"211","s":"中国矿业大学","g":"006组","sc":613,"r":19065,"ex":false,"c":false},{"t":"211","s":"中国药科大学","g":"006组","sc":613,"r":19065,"ex":false,"c":false},{"t":"211","s":"北京林业大学","g":"011组","sc":612,"r":19645,"ex":false,"c":false},{"t":"211","s":"江南大学","g":"010组(中外合作)","sc":612,"r":19645,"ex":false,"c":true},{"t":"211","s":"南京师范大学","g":"008组(中外合作)","sc":612,"r":19645,"ex":false,"c":true},{"t":"211","s":"上海大学","g":"005组(中外合作)","sc":612,"r":19645,"ex":false,"c":true},{"t":"211","s":"中国地质大学(武汉)","g":"006组(中外合作)","sc":612,"r":19645,"ex":false,"c":true},{"t":"211","s":"中国地质大学(武汉)","g":"054组(中外合作)","sc":612,"r":19645,"ex":false,"c":true},{"t":"211","s":"中国石油大学(华东)","g":"005组","sc":612,"r":19645,"ex":false,"c":false},{"t":"211","s":"中国药科大学","g":"005组","sc":612,"r":19645,"ex":false,"c":false},{"t":"211","s":"北京林业大学","g":"015组","sc":611,"r":20184,"ex":false,"c":false},{"t":"211","s":"江南大学","g":"062组","sc":611,"r":20184,"ex":false,"c":false},{"t":"211","s":"陕西师范大学","g":"012组","sc":611,"r":20184,"ex":false,"c":false},{"t":"211","s":"武汉理工大学","g":"005组(中外合作)","sc":611,"r":20184,"ex":false,"c":true},{"t":"211","s":"西南财经大学","g":"004组","sc":611,"r":20184,"ex":false,"c":false},{"t":"211","s":"中国石油大学(北京)","g":"003组","sc":611,"r":20184,"ex":false,"c":false},{"t":"211","s":"中南财经政法大学","g":"004组","sc":611,"r":20184,"ex":false,"c":false},{"t":"211","s":"中国药科大学","g":"007组(中外合作)","sc":610,"r":20793,"ex":false,"c":true},{"t":"211","s":"中南财经政法大学","g":"007组(中外合作)","sc":610,"r":20793,"ex":false,"c":true},{"t":"211","s":"福州大学","g":"002组","sc":609,"r":21398,"ex":false,"c":false},{"t":"211","s":"河北工业大学","g":"002组","sc":609,"r":21398,"ex":false,"c":false},{"t":"211","s":"北京体育大学","g":"005组","sc":608,"r":21994,"ex":false,"c":false},{"t":"211","s":"中国人民解放军海军军医大学","g":"001组","sc":608,"r":21994,"ex":false,"c":false},{"t":"211","s":"河北工业大学","g":"051组(中外合作)","sc":608,"r":21994,"ex":false,"c":true},{"t":"211","s":"湖南师范大学","g":"002组","sc":608,"r":21994,"ex":false,"c":false},{"t":"211","s":"华中农业大学","g":"009组","sc":608,"r":21994,"ex":false,"c":false},{"t":"211","s":"辽宁大学","g":"008组","sc":608,"r":21994,"ex":false,"c":false},{"t":"211","s":"陕西师范大学","g":"018组","sc":608,"r":21994,"ex":false,"c":false},{"t":"211","s":"中国地质大学(武汉)","g":"005组","sc":608,"r":21994,"ex":false,"c":false},{"t":"211","s":"贵州大学","g":"004组","sc":607,"r":22637,"ex":false,"c":false},{"t":"211","s":"合肥工业大学(宣城校区)","g":"006组","sc":607,"r":22637,"ex":false,"c":false},{"t":"211","s":"河北工业大学","g":"052组(中外合作)","sc":607,"r":22637,"ex":false,"c":true},{"t":"211","s":"暨南大学","g":"009组(中外合作)","sc":607,"r":22637,"ex":false,"c":true},{"t":"211","s":"江南大学","g":"007组","sc":607,"r":22637,"ex":false,"c":false},{"t":"211","s":"南京师范大学","g":"006组","sc":607,"r":22637,"ex":false,"c":false},{"t":"211","s":"云南大学","g":"005组","sc":607,"r":22637,"ex":false,"c":false},{"t":"211","s":"中国石油大学(北京)","g":"002组","sc":607,"r":22637,"ex":false,"c":false},{"t":"211","s":"陕西师范大学","g":"015组","sc":606,"r":23250,"ex":false,"c":false},{"t":"211","s":"中国传媒大学","g":"004组","sc":606,"r":23250,"ex":false,"c":false},{"t":"211","s":"中国石油大学(华东)","g":"004组","sc":606,"r":23250,"ex":false,"c":false},{"t":"211","s":"安徽大学","g":"009组","sc":606,"r":23250,"ex":false,"c":false},{"t":"211","s":"北京林业大学","g":"008组","sc":605,"r":23894,"ex":false,"c":false},{"t":"211","s":"北京体育大学","g":"008组","sc":605,"r":23894,"ex":false,"c":false},{"t":"211","s":"福州大学","g":"006组(中外合作)","sc":605,"r":23894,"ex":false,"c":true},{"t":"211","s":"合肥工业大学(宣城校区)","g":"005组","sc":605,"r":23894,"ex":false,"c":false},{"t":"211","s":"西北大学","g":"006组","sc":605,"r":23894,"ex":false,"c":false},{"t":"211","s":"西北大学","g":"051组(中外合作)","sc":605,"r":23894,"ex":false,"c":true},{"t":"211","s":"西南大学","g":"012组","sc":605,"r":23894,"ex":false,"c":false},{"t":"211","s":"北京交通大学(威海校区)","g":"002组(中外合作)","sc":604,"r":24503,"ex":false,"c":true},{"t":"211","s":"福州大学","g":"005组","sc":604,"r":24503,"ex":false,"c":false},{"t":"211","s":"华南师范大学","g":"001组","sc":604,"r":24503,"ex":false,"c":false},{"t":"211","s":"中国人民解放军空军军医大学","g":"002组","sc":604,"r":24503,"ex":false,"c":false},{"t":"211","s":"内蒙古大学","g":"053组","sc":604,"r":24503,"ex":false,"c":false},{"t":"211","s":"上海大学","g":"003组(中外合作)","sc":604,"r":24503,"ex":false,"c":true},{"t":"211","s":"中国地质大学(武汉)","g":"003组","sc":604,"r":24503,"ex":false,"c":false},{"t":"211","s":"中国石油大学(华东)","g":"006组","sc":604,"r":24503,"ex":false,"c":false},{"t":"211","s":"北京林业大学","g":"013组","sc":603,"r":25101,"ex":false,"c":false},{"t":"211","s":"广西大学","g":"003组","sc":603,"r":25101,"ex":false,"c":false},{"t":"211","s":"中国人民解放军海军军医大学","g":"002组","sc":603,"r":25101,"ex":false,"c":false},{"t":"211","s":"河北工业大学","g":"003组","sc":603,"r":25101,"ex":false,"c":false},{"t":"211","s":"华北电力大学(保定)","g":"004组","sc":603,"r":25101,"ex":false,"c":false},{"t":"211","s":"华北电力大学","g":"004组","sc":603,"r":25101,"ex":false,"c":false},{"t":"211","s":"华南师范大学","g":"002组","sc":603,"r":25101,"ex":false,"c":false},{"t":"211","s":"华中师范大学","g":"009组","sc":603,"r":25101,"ex":false,"c":false},{"t":"211","s":"江南大学","g":"006组","sc":603,"r":25101,"ex":false,"c":false},{"t":"211","s":"江南大学","g":"051组(中外合作)","sc":603,"r":25101,"ex":false,"c":true},{"t":"211","s":"南京农业大学","g":"006组","sc":603,"r":25101,"ex":false,"c":false},{"t":"211","s":"陕西师范大学","g":"013组","sc":603,"r":25101,"ex":false,"c":false},{"t":"211","s":"西南交通大学","g":"004组(中外合作)","sc":603,"r":25101,"ex":false,"c":true},{"t":"211","s":"中国地质大学(北京)","g":"003组","sc":603,"r":25101,"ex":false,"c":false},{"t":"211","s":"中国矿业大学","g":"005组","sc":603,"r":25101,"ex":false,"c":false},{"t":"211","s":"大连海事大学","g":"008组","sc":602,"r":25742,"ex":false,"c":false},{"t":"211","s":"东北师范大学","g":"008组","sc":602,"r":25742,"ex":false,"c":false},{"t":"211","s":"海南大学","g":"005组","sc":602,"r":25742,"ex":false,"c":false},{"t":"211","s":"天津医科大学","g":"004组","sc":602,"r":25742,"ex":false,"c":false},{"t":"211","s":"西北大学","g":"004组","sc":602,"r":25742,"ex":false,"c":false},{"t":"211","s":"云南大学","g":"006组(中外合作)","sc":602,"r":25742,"ex":false,"c":true},{"t":"211","s":"中国地质大学(北京)","g":"004组","sc":602,"r":25742,"ex":false,"c":false},{"t":"211","s":"北京化工大学","g":"006组(中外合作)","sc":601,"r":26393,"ex":false,"c":true},{"t":"211","s":"北京林业大学","g":"007组","sc":601,"r":26393,"ex":false,"c":false},{"t":"211","s":"北京林业大学","g":"014组","sc":601,"r":26393,"ex":false,"c":false},{"t":"211","s":"河北工业大学","g":"004组","sc":601,"r":26393,"ex":false,"c":false},{"t":"211","s":"河北工业大学","g":"005组(中外合作)","sc":601,"r":26393,"ex":false,"c":true},{"t":"211","s":"华中农业大学","g":"008组","sc":601,"r":26393,"ex":false,"c":false},{"t":"211","s":"北京林业大学","g":"012组","sc":600,"r":27089,"ex":false,"c":false},{"t":"211","s":"东北师范大学","g":"051组(中外合作)","sc":600,"r":27089,"ex":false,"c":true},{"t":"211","s":"暨南大学","g":"004组","sc":600,"r":27089,"ex":false,"c":false},{"t":"211","s":"南京农业大学","g":"005组","sc":600,"r":27089,"ex":false,"c":false},{"t":"211","s":"郑州大学","g":"003组","sc":600,"r":27089,"ex":false,"c":false},{"t":"211","s":"中国传媒大学","g":"009组(中外合作)","sc":600,"r":27089,"ex":false,"c":true},{"t":"211","s":"安徽大学","g":"006组","sc":600,"r":27089,"ex":false,"c":false},{"t":"211","s":"湖南师范大学","g":"004组","sc":599,"r":27826,"ex":false,"c":false},{"t":"211","s":"南昌大学","g":"003组","sc":599,"r":27826,"ex":false,"c":false},{"t":"211","s":"陕西师范大学","g":"017组","sc":599,"r":27826,"ex":false,"c":false},{"t":"211","s":"太原理工大学","g":"002组","sc":599,"r":27826,"ex":false,"c":false},{"t":"211","s":"北京体育大学","g":"004组","sc":598,"r":28440,"ex":false,"c":false},{"t":"211","s":"长安大学","g":"005组","sc":598,"r":28440,"ex":false,"c":false},{"t":"211","s":"中国人民解放军海军军医大学","g":"003组","sc":598,"r":28440,"ex":false,"c":false},{"t":"211","s":"河海大学","g":"006组(中外合作)","sc":598,"r":28440,"ex":false,"c":true},{"t":"211","s":"华中农业大学","g":"006组","sc":598,"r":28440,"ex":false,"c":false},{"t":"211","s":"暨南大学","g":"005组(中外合作)","sc":598,"r":28440,"ex":false,"c":true},{"t":"211","s":"西北大学","g":"002组","sc":598,"r":28440,"ex":false,"c":false},{"t":"211","s":"西南大学(荣昌校区)","g":"003组","sc":598,"r":28440,"ex":false,"c":false},{"t":"211","s":"郑州大学","g":"002组","sc":598,"r":28440,"ex":false,"c":false},{"t":"211","s":"湖南师范大学","g":"001组","sc":597,"r":29144,"ex":false,"c":false},{"t":"211","s":"暨南大学","g":"003组","sc":597,"r":29144,"ex":false,"c":false},{"t":"211","s":"南昌大学","g":"005组(中外合作)","sc":597,"r":29144,"ex":false,"c":true},{"t":"211","s":"内蒙古大学","g":"051组","sc":597,"r":29144,"ex":false,"c":false},{"t":"211","s":"云南大学","g":"003组","sc":597,"r":29144,"ex":false,"c":false},{"t":"211","s":"中国矿业大学(北京)","g":"006组","sc":597,"r":29144,"ex":false,"c":false},{"t":"211","s":"北京交通大学(威海校区)","g":"001组(中外合作)","sc":596,"r":29819,"ex":false,"c":true},{"t":"211","s":"福州大学","g":"051组","sc":596,"r":29819,"ex":false,"c":false},{"t":"211","s":"华中农业大学","g":"004组","sc":596,"r":29819,"ex":false,"c":false},{"t":"211","s":"南昌大学","g":"001组","sc":596,"r":29819,"ex":false,"c":false},{"t":"211","s":"长安大学","g":"004组","sc":595,"r":30543,"ex":false,"c":false},{"t":"211","s":"大连海事大学","g":"006组","sc":595,"r":30543,"ex":false,"c":false},{"t":"211","s":"广西大学","g":"004组","sc":595,"r":30543,"ex":false,"c":false},{"t":"211","s":"贵州大学","g":"005组","sc":595,"r":30543,"ex":false,"c":false},{"t":"211","s":"贵州大学","g":"052组(中外合作)","sc":595,"r":30543,"ex":false,"c":true},{"t":"211","s":"江南大学","g":"008组(中外合作)","sc":595,"r":30543,"ex":false,"c":true},{"t":"211","s":"陕西师范大学","g":"016组(中外合作)","sc":595,"r":30543,"ex":false,"c":true},{"t":"211","s":"太原理工大学","g":"001组","sc":595,"r":30543,"ex":false,"c":false},{"t":"211","s":"西南大学","g":"010组(中外合作)","sc":595,"r":30543,"ex":false,"c":true},{"t":"211","s":"中国矿业大学(北京)","g":"005组","sc":595,"r":30543,"ex":false,"c":false},{"t":"211","s":"海南大学","g":"006组(中外合作)","sc":594,"r":31261,"ex":false,"c":true},{"t":"211","s":"河北工业大学","g":"001组","sc":594,"r":31261,"ex":false,"c":false},{"t":"211","s":"辽宁大学","g":"004组","sc":594,"r":31261,"ex":false,"c":false},{"t":"211","s":"辽宁大学","g":"007组","sc":594,"r":31261,"ex":false,"c":false},{"t":"211","s":"南昌大学","g":"004组","sc":594,"r":31261,"ex":false,"c":false},{"t":"211","s":"云南大学","g":"007组","sc":594,"r":31261,"ex":false,"c":false},{"t":"211","s":"安徽大学","g":"010组(中外合作)","sc":594,"r":31261,"ex":false,"c":true},{"t":"211","s":"宁夏大学","g":"002组","sc":593,"r":31970,"ex":false,"c":false},{"t":"211","s":"四川农业大学","g":"051组","sc":593,"r":31970,"ex":false,"c":false},{"t":"211","s":"西南大学(荣昌校区)","g":"004组","sc":593,"r":31970,"ex":false,"c":false},{"t":"211","s":"中国矿业大学","g":"009组(中外合作)","sc":593,"r":31970,"ex":false,"c":true},{"t":"211","s":"东北林业大学","g":"004组","sc":592,"r":32674,"ex":false,"c":false},{"t":"211","s":"贵州大学","g":"006组","sc":592,"r":32674,"ex":false,"c":false},{"t":"211","s":"海南大学","g":"002组","sc":592,"r":32674,"ex":false,"c":false},{"t":"211","s":"海南大学","g":"004组","sc":592,"r":32674,"ex":false,"c":false},{"t":"211","s":"合肥工业大学","g":"005组(中外合作)","sc":592,"r":32674,"ex":false,"c":true},{"t":"211","s":"中国人民解放军空军军医大学","g":"003组","sc":592,"r":32674,"ex":false,"c":false},{"t":"211","s":"北京体育大学","g":"006组","sc":591,"r":33386,"ex":false,"c":false},{"t":"211","s":"海南大学","g":"001组","sc":591,"r":33386,"ex":false,"c":false},{"t":"211","s":"辽宁大学","g":"006组(中外合作)","sc":591,"r":33386,"ex":false,"c":true},{"t":"211","s":"辽宁大学","g":"052组(中外合作)","sc":591,"r":33386,"ex":false,"c":true},{"t":"211","s":"陕西师范大学","g":"014组","sc":591,"r":33386,"ex":false,"c":false},{"t":"211","s":"北京体育大学","g":"009组","sc":590,"r":34087,"ex":false,"c":false},{"t":"211","s":"福州大学","g":"003组","sc":590,"r":34087,"ex":false,"c":false},{"t":"211","s":"湖南师范大学","g":"003组","sc":589,"r":34787,"ex":false,"c":false},{"t":"211","s":"辽宁大学","g":"003组","sc":589,"r":34787,"ex":false,"c":false},{"t":"211","s":"云南大学","g":"002组","sc":589,"r":34787,"ex":false,"c":false},{"t":"211","s":"宁夏大学","g":"003组","sc":588,"r":35532,"ex":false,"c":false},{"t":"211","s":"云南大学","g":"008组","sc":588,"r":35532,"ex":false,"c":false},{"t":"211","s":"大连海事大学","g":"007组(中外合作)","sc":587,"r":36298,"ex":false,"c":true},{"t":"211","s":"东北农业大学","g":"002组","sc":587,"r":36298,"ex":false,"c":false},{"t":"211","s":"海南大学","g":"007组","sc":587,"r":36298,"ex":false,"c":false},{"t":"211","s":"辽宁大学","g":"053组(中外合作)","sc":587,"r":36298,"ex":false,"c":true},{"t":"211","s":"南昌大学","g":"007组","sc":587,"r":36298,"ex":false,"c":false},{"t":"211","s":"四川农业大学","g":"001组","sc":587,"r":36298,"ex":false,"c":false},{"t":"211","s":"中国石油大学(北京)克拉玛依校区","g":"005组","sc":587,"r":36298,"ex":false,"c":false},{"t":"211","s":"东北林业大学","g":"003组","sc":586,"r":37046,"ex":false,"c":false},{"t":"211","s":"贵州大学","g":"003组(中外合作)","sc":586,"r":37046,"ex":false,"c":true},{"t":"211","s":"辽宁大学","g":"005组","sc":586,"r":37046,"ex":false,"c":false},{"t":"211","s":"东北林业大学","g":"006组","sc":585,"r":37839,"ex":false,"c":false},{"t":"211","s":"内蒙古大学","g":"001组","sc":585,"r":37839,"ex":false,"c":false},{"t":"211","s":"天津医科大学","g":"009组","sc":585,"r":37839,"ex":false,"c":false},{"t":"211","s":"延边大学","g":"005组","sc":585,"r":37839,"ex":false,"c":false},{"t":"211","s":"中国地质大学(武汉)","g":"051组(中外合作)","sc":585,"r":37839,"ex":false,"c":true},{"t":"211","s":"贵州大学","g":"002组","sc":584,"r":38612,"ex":false,"c":false},{"t":"211","s":"内蒙古大学","g":"054组","sc":584,"r":38612,"ex":false,"c":false},{"t":"211","s":"宁夏大学","g":"004组","sc":584,"r":38612,"ex":false,"c":false},{"t":"211","s":"延边大学","g":"004组","sc":584,"r":38612,"ex":false,"c":false},{"t":"211","s":"北京中医药大学","g":"005组","sc":583,"r":39448,"ex":false,"c":false},{"t":"211","s":"长安大学","g":"006组(中外合作)","sc":583,"r":39448,"ex":false,"c":true},{"t":"211","s":"华中农业大学","g":"005组(中外合作)","sc":583,"r":39448,"ex":false,"c":true},{"t":"211","s":"石河子大学","g":"005组","sc":583,"r":39448,"ex":false,"c":false},{"t":"211","s":"四川农业大学","g":"002组","sc":583,"r":39448,"ex":false,"c":false},{"t":"211","s":"西北大学","g":"005组(中外合作)","sc":583,"r":39448,"ex":false,"c":true},{"t":"211","s":"东北林业大学","g":"005组(中外合作)","sc":582,"r":40231,"ex":false,"c":true},{"t":"211","s":"东北师范大学","g":"052组(中外合作)","sc":582,"r":40231,"ex":false,"c":true},{"t":"211","s":"广西大学","g":"002组","sc":582,"r":40231,"ex":false,"c":false},{"t":"211","s":"东北农业大学","g":"004组","sc":581,"r":41062,"ex":false,"c":false},{"t":"211","s":"内蒙古大学","g":"002组","sc":580,"r":41859,"ex":false,"c":false},{"t":"211","s":"中国矿业大学","g":"051组(中外合作)","sc":580,"r":41859,"ex":false,"c":true},{"t":"211","s":"贵州大学","g":"007组(中外合作)","sc":579,"r":42731,"ex":false,"c":true},{"t":"211","s":"青海大学","g":"001组","sc":579,"r":42731,"ex":false,"c":false},{"t":"211","s":"西藏大学","g":"005组","sc":579,"r":42731,"ex":false,"c":false},{"t":"211","s":"西南交通大学","g":"051组(中外合作)","sc":579,"r":42731,"ex":false,"c":true},{"t":"211","s":"新疆大学","g":"003组","sc":579,"r":42731,"ex":false,"c":false},{"t":"211","s":"新疆大学","g":"005组","sc":579,"r":42731,"ex":false,"c":false},{"t":"211","s":"中国石油大学(北京)克拉玛依校区","g":"004组","sc":579,"r":42731,"ex":false,"c":false},{"t":"211","s":"辽宁大学","g":"051组(中外合作)","sc":578,"r":43621,"ex":false,"c":true},{"t":"211","s":"内蒙古大学","g":"052组","sc":578,"r":43621,"ex":false,"c":false},{"t":"211","s":"云南大学","g":"004组(中外合作)","sc":578,"r":43621,"ex":false,"c":true},{"t":"211","s":"东北农业大学","g":"003组","sc":577,"r":44443,"ex":false,"c":false},{"t":"211","s":"华中农业大学","g":"007组(中外合作)","sc":577,"r":44443,"ex":false,"c":true},{"t":"211","s":"辽宁大学","g":"002组","sc":577,"r":44443,"ex":false,"c":false},{"t":"211","s":"宁夏大学","g":"006组","sc":577,"r":44443,"ex":false,"c":false},{"t":"211","s":"内蒙古大学","g":"003组","sc":576,"r":45303,"ex":false,"c":false},{"t":"211","s":"宁夏大学","g":"001组","sc":575,"r":46234,"ex":false,"c":false},{"t":"211","s":"延边大学","g":"003组","sc":575,"r":46234,"ex":false,"c":false},{"t":"211","s":"青海大学","g":"004组","sc":574,"r":47082,"ex":false,"c":false},{"t":"211","s":"西南大学(荣昌校区)","g":"005组(中外合作)","sc":573,"r":47939,"ex":false,"c":true},{"t":"211","s":"青海大学","g":"002组","sc":572,"r":48779,"ex":false,"c":false},{"t":"211","s":"西南大学","g":"014组(中外合作)","sc":572,"r":48779,"ex":false,"c":true},{"t":"211","s":"贵州大学","g":"053组(中外合作)","sc":571,"r":49685,"ex":false,"c":true},{"t":"211","s":"海南大学","g":"008组(中外合作)","sc":571,"r":49685,"ex":false,"c":true},{"t":"211","s":"辽宁大学","g":"054组(中外合作)","sc":571,"r":49685,"ex":false,"c":true},{"t":"211","s":"西藏大学","g":"002组","sc":571,"r":49685,"ex":false,"c":false},{"t":"211","s":"东北农业大学","g":"006组","sc":570,"r":50653,"ex":false,"c":false},{"t":"211","s":"西南财经大学","g":"005组(中外合作)","sc":570,"r":50653,"ex":false,"c":true},{"t":"211","s":"中国矿业大学","g":"008组","sc":569,"r":51534,"ex":false,"c":false},{"t":"211","s":"中南财经政法大学","g":"005组(中外合作)","sc":567,"r":53330,"ex":false,"c":true},{"t":"211","s":"宁夏大学","g":"005组","sc":566,"r":54203,"ex":false,"c":false},{"t":"211","s":"东北师范大学","g":"053组(中外合作)","sc":564,"r":56027,"ex":false,"c":true},{"t":"211","s":"新疆大学","g":"001组","sc":564,"r":56027,"ex":false,"c":false},{"t":"211","s":"东北农业大学","g":"005组","sc":563,"r":56996,"ex":false,"c":false},{"t":"211","s":"新疆大学","g":"004组","sc":559,"r":61103,"ex":false,"c":false},{"t":"211","s":"大连海事大学","g":"009组(中外合作)","sc":558,"r":62125,"ex":false,"c":true},{"t":"211","s":"青海大学","g":"005组","sc":558,"r":62125,"ex":false,"c":false},{"t":"211","s":"西藏大学","g":"001组","sc":558,"r":62125,"ex":false,"c":false},{"t":"211","s":"东北师范大学","g":"007组(中外合作)","sc":557,"r":63155,"ex":false,"c":true},{"t":"211","s":"新疆大学","g":"002组","sc":557,"r":63155,"ex":false,"c":false},{"t":"211","s":"石河子大学","g":"004组","sc":555,"r":65227,"ex":false,"c":false},{"t":"211","s":"石河子大学","g":"003组","sc":551,"r":68850,"ex":true,"c":false},{"t":"211","s":"海南大学","g":"003组(中外合作)","sc":532,"r":91376,"ex":false,"c":true},{"t":"211","s":"北京体育大学","g":"007组(中外合作)","sc":523,"r":102791,"ex":false,"c":true},{"t":"211","s":"贵州大学","g":"051组(中外合作)","sc":515,"r":113446,"ex":true,"c":true},{"t":"211","s":"石河子大学","g":"006组","sc":443,"r":214395,"ex":false,"c":false}];
+
+let state = {
+  q: '',
+  tier: 'all',
+  hideCoop: false,
+  minSc: '',
+  maxSc: '',
+  myRank: '',
+  sort: 'score_desc'
+};
+
+const $ = (id) => document.getElementById(id);
+
+function getTag(itemRank, myRank) {
+  if (!myRank || myRank <= 0) return null;
+  const ratio = (itemRank - myRank) / myRank;
+  if (ratio >= -0.15 && ratio < 0) return { cls: 'b-chong', label: '冲' };
+  if (ratio >= 0 && ratio <= 0.25) return { cls: 'b-wen', label: '稳' };
+  if (ratio > 0.25 && ratio <= 0.8) return { cls: 'b-bao', label: '保' };
+  return null;
+}
+
+function getFiltered() {
+  const kw = state.q.trim().toLowerCase();
+  const minSc = state.minSc !== '' ? Number(state.minSc) : null;
+  const maxSc = state.maxSc !== '' ? Number(state.maxSc) : null;
+
+  let list = DATA.filter(d => {
+    if (state.tier !== 'all' && d.t !== state.tier) return false;
+    if (state.hideCoop && d.c) return false;
+    if (minSc !== null && d.sc < minSc) return false;
+    if (maxSc !== null && d.sc > maxSc) return false;
+    if (kw && !(d.s.toLowerCase().includes(kw) || d.g.toLowerCase().includes(kw))) return false;
+    return true;
+  });
+
+  if (state.sort === 'score_desc') {
+    list.sort((a, b) => b.sc - a.sc || a.r - b.r);
+  } else if (state.sort === 'score_asc') {
+    list.sort((a, b) => a.sc - b.sc || b.r - a.r);
+  } else if (state.sort === 'rank_asc') {
+    list.sort((a, b) => a.r - b.r || b.sc - a.sc);
+  } else if (state.sort === 'name_asc') {
+    list.sort((a, b) => a.s.localeCompare(b.s, 'zh-CN') || b.sc - a.sc);
+  }
+  return list;
+}
+
+function render() {
+  const list = getFiltered();
+  const myRank = state.myRank !== '' ? Number(state.myRank) : 0;
+
+  $('st-count').textContent = list.length;
+  const schoolSet = new Set(list.map(d => d.s));
+  $('st-schools').textContent = schoolSet.size;
+  if (list.length > 0) {
+    let hiSc = -1, loSc = 999, hiRk = 9999999, loRk = -1;
+    for (const d of list) {
+      if (d.sc > hiSc) hiSc = d.sc;
+      if (d.sc < loSc) loSc = d.sc;
+      if (d.r < hiRk) hiRk = d.r;
+      if (d.r > loRk) loRk = d.r;
+    }
+    $('st-score').textContent = hiSc + ' / ' + loSc;
+    $('st-rank').textContent = hiRk + ' ~ ' + loRk;
+  } else {
+    $('st-score').textContent = '-';
+    $('st-rank').textContent = '-';
+  }
+
+  $('rank-legend').style.display = myRank > 0 ? 'inline' : 'none';
+  $('empty').style.display = list.length === 0 ? 'block' : 'none';
+  $('table-wrap').style.display = list.length === 0 ? 'none' : '';
+
+  const tbodyHtml = [];
+  const cardHtml = [];
+
+  for (let i = 0; i < list.length; i++) {
+    const d = list[i];
+    const rankStr = (d.ex ? '' : '≈') + d.r;
+    const tierBadge = d.t === '985'
+      ? '<span class="badge b-985">985/211</span>'
+      : '<span class="badge b-211">211</span>';
+    const coopBadge = d.c ? '<span class="badge b-coop">中外合作</span>' : '';
+    const tag = getTag(d.r, myRank);
+    const tagHtml = tag ? '<span class="badge ' + tag.cls + '">' + tag.label + '</span>' : '';
+
+    tbodyHtml.push(
+      '<tr>' +
+      '<td class="num" style="color:var(--muted)">' + (i + 1) + '</td>' +
+      '<td>' + tierBadge + '</td>' +
+      '<td><strong>' + d.s + '</strong>' + tagHtml + '</td>' +
+      '<td>' + d.g + '</td>' +
+      '<td class="num score-cell">' + d.sc + '</td>' +
+      '<td class="num">' + rankStr + '</td>' +
+      '<td style="color:var(--muted);font-size:12px">' + (d.ex ? '精确投档位次' : '一分一段换算') + '</td>' +
+      '</tr>'
+    );
+
+    cardHtml.push(
+      '<div class="item-card">' +
+        '<div class="item-left">' +
+          '<div class="item-title">' + d.s + tagHtml + '</div>' +
+          '<div class="item-meta">' + tierBadge + '<span>' + d.g + '</span>' + coopBadge + '</div>' +
+        '</div>' +
+        '<div class="item-right">' +
+          '<div class="item-score">' + d.sc + '<span style="font-size:12px;font-weight:400">分</span></div>' +
+          '<div class="item-rank">位次 ' + rankStr + '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  $('tbody').innerHTML = tbodyHtml.join('');
+  $('card-list').innerHTML = cardHtml.join('');
+}
+
+$('q').addEventListener('input', e => { state.q = e.target.value; render(); });
+$('sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
+$('min-sc').addEventListener('input', e => { state.minSc = e.target.value; render(); });
+$('max-sc').addEventListener('input', e => { state.maxSc = e.target.value; render(); });
+$('my-rank').addEventListener('input', e => { state.myRank = e.target.value; render(); });
+
+$('tier-chips').addEventListener('click', e => {
+  const btn = e.target.closest('.chip');
+  if (!btn) return;
+  state.tier = btn.dataset.tier;
+  document.querySelectorAll('#tier-chips .chip').forEach(c => c.classList.toggle('active', c === btn));
+  render();
+});
+
+$('hide-coop').addEventListener('click', () => {
+  state.hideCoop = !state.hideCoop;
+  $('hide-coop').classList.toggle('active', state.hideCoop);
+  render();
+});
+
+$('btn-reset').addEventListener('click', () => {
+  state = { q: '', tier: 'all', hideCoop: false, minSc: '', maxSc: '', myRank: '', sort: 'score_desc' };
+  $('q').value = '';
+  $('min-sc').value = '';
+  $('max-sc').value = '';
+  $('my-rank').value = '';
+  $('sort').value = 'score_desc';
+  $('hide-coop').classList.remove('active');
+  document.querySelectorAll('#tier-chips .chip').forEach(c => c.classList.toggle('active', c.dataset.tier === 'all'));
+  render();
+});
+
+$('btn-export').addEventListener('click', () => {
+  const list = getFiltered();
+  const lines = ['层次,高校名称,专业组,2025安徽物理类最低分,2025位次,位次说明'];
+  for (const d of list) {
+    lines.push([
+      d.t === '985' ? '985/211' : '211(非985)',
+      d.s,
+      d.g,
+      d.sc,
+      (d.ex ? '' : '≈') + d.r,
+      d.ex ? '精确投档位次' : '一分一段表对应位次'
+    ].join(','));
+  }
+  const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '2025_anhui_985_211_physics.csv';
+  a.click();
+});
+
+render();
+</script>
+</body>
+</html>
